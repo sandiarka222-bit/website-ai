@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AI Room — materi kuliah Artificial Intelligence: peluang, tantangan, dan pengaruhnya terhadap kehidupan manusia. Enam bab yang dapat dibaca dengan nyaman.">
+  <title>AI Room — Artificial Intelligence</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#daftar-bab">Lewati ke daftar bab</a>
+
+  <header class="topbar">
+    <div class="topbar-side topbar-left">
+      <span class="counter" id="counter">6 bab &middot; 5 penyusun</span>
+    </div>
+
+    <button class="wordmark" id="wordmark" type="button" aria-label="AI Room — kembali ke atas">
+      <span class="wordmark-top">AI</span>
+      <span class="wordmark-bottom"><span class="wordmark-slash">/</span> Room</span>
+    </button>
+
+    <div class="readbar" id="readbar" aria-hidden="true"><span class="readbar-fill" id="readbarFill"></span></div>
+
+    <div class="topbar-side topbar-right">
+      <div class="progress" id="progress">
+        <button class="pill progress-btn" id="progressBtn" type="button" aria-expanded="false" aria-controls="progressMenu" aria-haspopup="true">
+          <span class="progress-ring" aria-hidden="true">
+            <svg viewBox="0 0 20 20" width="18" height="18">
+              <circle class="ring-track" cx="10" cy="10" r="7.5"></circle>
+              <circle class="ring-fill" id="ringFill" cx="10" cy="10" r="7.5"></circle>
+            </svg>
+          </span>
+          <span class="progress-label">Progres</span>
+          <b class="progress-count" id="progressCount">0/6</b>
+        </button>
+        <div class="menu progress-menu" id="progressMenu" hidden>
+          <p class="menu-title">Progres belajar</p>
+          <div class="progress-list" id="progressList"></div>
+          <div class="menu-foot">
+            <span id="progressHint">Tandai bab yang sudah selesai.</span>
+            <button class="text-btn" id="progressReset" type="button">Atur ulang</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="atas">
+    <section class="hero" id="hero">
+      <div class="hero-inner">
+        <div class="searchbar" id="searchbar">
+          <div class="search-pill">
+            <svg class="search-icon" viewBox="0 0 20 20" width="17" height="17" aria-hidden="true">
+              <circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"></circle>
+              <path d="M12.7 12.7 17 17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+            </svg>
+            <input id="searchInput" type="search" role="combobox" aria-autocomplete="list" placeholder="Cari materi, istilah, atau bab" autocomplete="off" spellcheck="false" aria-label="Cari materi, istilah, atau bab" aria-controls="searchResults" aria-expanded="false">
+            <kbd aria-hidden="true">/</kbd>
+          </div>
+          <div class="search-results" id="searchResults" role="listbox" aria-label="Hasil pencarian" hidden></div>
+          <div class="sr-only" id="searchStatus" aria-live="polite"></div>
+        </div>
+
+        <h1 class="hero-title">
+          <span class="title-mask"><span class="title-word">Artificial</span></span>
+          <span class="mini-wrap" aria-hidden="true">
+            <span class="mini-book" id="miniBook">
+              <span class="mb-inner">
+                <span class="mb-pages"><b id="miniPageNo">01</b></span>
+                <span class="mb-cover" id="miniCover">
+                  <b id="miniNo">01</b>
+                  <i id="miniLabel">Pengenalan AI</i>
+                </span>
+                <span class="mb-spine"></span>
+              </span>
+            </span>
+          </span>
+          <span class="title-mask"><span class="title-word title-word-2">Intelligence</span></span>
+        </h1>
+
+        <p class="hero-sub">Peluang, Tantangan, dan Pengaruhnya terhadap Kehidupan Manusia</p>
+
+        <button class="cta" id="startBtn" type="button">
+          <span>Mulai Membaca</span>
+          <span class="cta-arrow" aria-hidden="true">
+            <svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </span>
+        </button>
+
+        <nav class="chips" id="chips" aria-label="Pintasan bab"></nav>
+      </div>
+
+      <div class="orbit" id="orbit" aria-hidden="true"></div>
+    </section>
+
+    <section class="chapters" id="daftar-bab" tabindex="-1" aria-labelledby="daftarTitle">
+      <div class="chapters-head">
+        <h2 class="chapters-title" id="daftarTitle">Daftar Bab</h2>
+        <span class="chapters-meta" id="chaptersMeta">6 bab &middot; pilih untuk membaca</span>
+      </div>
+      <div class="chapter-list" id="chapterList"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="footer-wordmark">AI <span>/ Room</span></span>
+        <p class="footer-note">Ruang baca materi Artificial Intelligence.<br>Disusun untuk tugas kuliah, dibangun tanpa backend.</p>
+      </div>
+
+      <div class="footer-team">
+        <p class="footer-label">Penyusun</p>
+        <ul class="authors" id="authors"></ul>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="year">2026</span> AI Room &middot; Kelompok Artificial Intelligence</span>
+        <span>Sumber: dokumen materi kelompok &middot; Bahasa Indonesia</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mode-switch" role="region" aria-label="Mode tampilan">
+    <button type="button" data-mode="orbit" aria-pressed="true">Orbit</button>
+    <button type="button" data-mode="read" aria-pressed="false">Baca</button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="content.js"></script>
+  <script src="orbit.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
